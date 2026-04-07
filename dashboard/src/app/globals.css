@@ -1,0 +1,440 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #f9fafb;
+  --foreground: #111827;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Job description HTML styling */
+.job-description h1,
+.job-description h2,
+.job-description h3,
+.job-description h4,
+.job-description h5,
+.job-description h6 {
+  font-weight: 700;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+  color: #1f2937;
+}
+.job-description h1 { font-size: 1.25rem; }
+.job-description h2 { font-size: 1.125rem; }
+.job-description h3 { font-size: 1rem; }
+.job-description h4,
+.job-description h5,
+.job-description h6 { font-size: 0.875rem; }
+
+.job-description p {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+  line-height: 1.625;
+}
+
+.job-description strong,
+.job-description b {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.job-description em,
+.job-description i {
+  font-style: italic;
+}
+
+.job-description u {
+  text-decoration: underline;
+}
+
+.job-description ul,
+.job-description ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  padding-left: 1.5em;
+}
+
+.job-description ul {
+  list-style-type: disc;
+}
+
+.job-description ol {
+  list-style-type: decimal;
+}
+
+.job-description li {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+  line-height: 1.625;
+}
+
+.job-description li > ul,
+.job-description li > ol {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.job-description a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+.job-description a:hover {
+  color: #1d4ed8;
+}
+
+.job-description br {
+  display: block;
+  content: "";
+  margin-top: 0.25em;
+}
+
+.job-description hr {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 1em 0;
+}
+
+.job-description table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+  font-size: 0.875rem;
+}
+
+.job-description th,
+.job-description td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+.job-description th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+}
+
+.job-description > *:first-child {
+  margin-top: 0;
+}
+
+.job-description > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Indeterminate progress bar animation for enrichment */
+@keyframes enrich-progress {
+  0% { transform: translateX(-100%); width: 40%; }
+  50% { transform: translateX(60%); width: 40%; }
+  100% { transform: translateX(250%); width: 40%; }
+}
+.animate-enrich-progress {
+  animation: enrich-progress 1.5s ease-in-out infinite;
+}
+
+/* ============================================================================
+   CRM v2 — Mini-Kanban + Expandable Stage styles
+   ============================================================================ */
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* ---- Job Card ---- */
+.job-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+  cursor: pointer;
+}
+.job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 10px -6px rgba(0, 0, 0, 0.05);
+}
+.job-card.fading-out {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.97);
+  pointer-events: none;
+}
+
+/* ---- Job Card dropdown elevation ---- */
+.job-card.dropdown-open {
+  z-index: 50;
+  position: relative;
+}
+
+/* ---- Stage Dropdown ---- */
+.stage-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  min-width: 180px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  z-index: 100;
+  padding: 4px 0;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+.stage-dropdown.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ---- Stage Dropdown Items ---- */
+.stage-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  white-space: nowrap;
+}
+.stage-dropdown-item:hover {
+  background: #f9fafb;
+}
+.stage-dropdown-item.current {
+  background: #f3f4f6;
+  font-weight: 600;
+}
+.stage-dropdown-item .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.stage-dropdown-item .check {
+  width: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---- Stage Dropdown Separator ---- */
+.stage-dropdown-separator {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 4px 0;
+}
+
+/* ---- Drawer Overlay + Panel ---- */
+.drawer-overlay {
+  transition: opacity 0.3s ease;
+}
+.drawer-panel {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.drawer-overlay.hidden-drawer {
+  opacity: 0;
+  pointer-events: none;
+}
+.drawer-overlay.hidden-drawer .drawer-panel {
+  transform: translateX(100%);
+}
+.drawer-overlay.visible-drawer {
+  opacity: 1;
+  pointer-events: auto;
+}
+.drawer-overlay.visible-drawer .drawer-panel {
+  transform: translateX(0);
+}
+
+/* ---- Mini-Kanban Column ---- */
+.kanban-col {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+.kanban-col:hover {
+  transform: translateY(-1px);
+}
+.kanban-col.active {
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- Connector Arrow ---- */
+.connector-arrow {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+  will-change: transform;
+}
+
+/* ---- Floating Action Bar ---- */
+.fab-bar {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---- Mini Initial Hover ---- */
+.mini-initial {
+  transition: transform 0.15s ease;
+}
+.mini-initial:hover {
+  transform: scale(1.15);
+}
+
+/* ---- Metric Ring (SVG progress) ---- */
+.metric-ring {
+  transform: rotate(-90deg);
+}
+.metric-ring circle {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Gentle Pulse (offer badge) ---- */
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.pulse-gentle {
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+/* ---- Dropdown Entrance ---- */
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dropdown-animate {
+  animation: dropdownIn 0.15s ease-out forwards;
+}
+
+/* ---- Card Entrance Animation ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card-animate {
+  animation: fadeInUp 0.35s ease forwards;
+}
+
+/* ---- Duration Bar ---- */
+.duration-bar {
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Tab Button ---- */
+.tab-btn {
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ---- Closed Stages Toggle ---- */
+.closed-stages {
+  transition: max-width 0.3s ease, opacity 0.25s ease;
+  overflow: hidden;
+}
+
+/* ---- Chevron Stepper (Drawer) ---- */
+.chevron-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 22px;
+}
+.chevron-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 22px;
+  padding: 0 8px 0 10px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  transition: filter 0.18s ease;
+  white-space: nowrap;
+  line-height: 22px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.chevron-step:first-child {
+  padding-left: 8px;
+}
+.chevron-step .chevron-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: background 0.18s ease, opacity 0.18s ease;
+}
+.chevron-step span {
+  position: relative;
+  z-index: 1;
+}
+.chevron-step:hover {
+  filter: brightness(1.08) saturate(1.15);
+}
+
+/* ---- Timeline ---- */
+.timeline-entry {
+  position: relative;
+  padding-left: 32px;
+  padding-bottom: 24px;
+}
+.timeline-entry:last-child {
+  padding-bottom: 0;
+}
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 20px;
+  bottom: 0;
+  width: 2px;
+  background: #e5e7eb;
+}
+.timeline-entry:last-child::before {
+  display: none;
+}
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #e5e7eb;
+  z-index: 1;
+}
+.timeline-dot svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ---- Toast Notification ---- */
+.toast-notification {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 60;
+  pointer-events: none;
+}
+.toast-notification.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

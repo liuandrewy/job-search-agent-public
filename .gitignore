@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node.js (for dashboard)
+node_modules/
+.next/
+out/
+.vercel
+
+# Misc
+.DS_Store
+*.log
+nul
+
+# Temp/scratch files
+tmp_*
+*_tmp.*
+*_tmp
+*tmp_batch*
+write_scores_*.py
+score_batch*.py
+score_chunk_*.py
+agent*_scores.py
+bulk_score*.py
+
+# Playwright MCP logs
+.playwright-mcp/
+
+# Email drafts
+email_*.html
+
+# Debug screenshots and logs
+*-debug.png
+*-fixed.png
+*_debug.png
+enrichment.log
+
+# Wellfound scraper
+.wellfound-cookies.json
+*.har
+
+# Benchmark outputs (large, regenerable)
+benchmarks/
+
+# Auto-apply runtime files (IPC, session state, lock, guard log)
+_auto_apply/
+
+# Temporary pipeline working files
+_tmp_*
+_kimi_*
+_fuzzy_*
+_ats_*
+_hm_*
+_sanitation_*
+
+# Generated reports
+reports/
+
+# Runtime data/output files
+_discovery_results.json
+_indeed_cdp_results.json
+artifacts/
+.claude/scheduled_tasks.lock
+.env*.local

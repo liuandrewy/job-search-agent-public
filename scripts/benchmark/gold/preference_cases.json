@@ -1,0 +1,216 @@
+{
+  "description": "Gold-standard test cases for preference extraction from job feedback conversations.",
+  "created_at": "2026-02-12",
+  "cases": [
+    {
+      "case_id": "case_1",
+      "description": "Score too high - wrong function (sales ops)",
+      "job_context": {
+        "title": "Sales Operations Manager",
+        "company_name": "HubSpot",
+        "resume_fit_score": 7
+      },
+      "messages": [
+        {"role": "assistant", "content": "This role scored 7/10. The Sales Operations Manager at HubSpot involves managing sales pipeline analytics, quota planning, and CRM optimization."},
+        {"role": "user", "content": "A 7? That's way too high. This is basically sales ops - I'd be managing Salesforce dashboards and doing quota allocation. That's not strategy & ops, that's functional sales support."},
+        {"role": "assistant", "content": "I see your point. The role does lean heavily into sales-specific operations rather than cross-functional strategy work."},
+        {"role": "user", "content": "Yeah, please score these lower going forward. Sales ops, marketing ops, rev ops - these are all functional ops roles I want to avoid."}
+      ],
+      "expected": {
+        "liked": [],
+        "disliked": ["sales operations focus", "functional ops role rather than cross-functional strategy"],
+        "preference_updates": ["Score sales ops, marketing ops, and rev ops roles lower", "Avoid functional operations roles"],
+        "score_opinion": "too_high"
+      }
+    },
+    {
+      "case_id": "case_2",
+      "description": "Score too low - strong match user disagrees with",
+      "job_context": {
+        "title": "Chief of Staff",
+        "company_name": "Notion",
+        "resume_fit_score": 5
+      },
+      "messages": [
+        {"role": "assistant", "content": "This Chief of Staff role at Notion scored 5/10. It involves supporting the CEO with strategic planning, cross-functional coordination, and board prep."},
+        {"role": "user", "content": "Only a 5? I think this is actually a great fit. Chief of Staff at a well-known tech company, cross-functional strategy work - that's exactly what I'm looking for."},
+        {"role": "assistant", "content": "What aspects do you think the scoring missed?"},
+        {"role": "user", "content": "The cross-functional coordination piece is huge - that's my bread and butter. Plus Notion is the kind of product-led growth company I love. The CEO support angle maps perfectly to my CoS experience."}
+      ],
+      "expected": {
+        "liked": ["cross-functional coordination", "product-led growth company", "CEO support and CoS experience alignment"],
+        "disliked": [],
+        "preference_updates": ["Score Chief of Staff roles higher", "Value cross-functional coordination more heavily"],
+        "score_opinion": "too_low"
+      }
+    },
+    {
+      "case_id": "case_3",
+      "description": "Score accurate - user agrees with good match",
+      "job_context": {
+        "title": "Director of Strategy & Operations",
+        "company_name": "Stripe",
+        "resume_fit_score": 8
+      },
+      "messages": [
+        {"role": "assistant", "content": "The Director of Strategy & Operations at Stripe scored 8/10. It focuses on strategic planning, operational excellence, and cross-functional program management in the payments infrastructure space."},
+        {"role": "user", "content": "Yeah, 8 feels right. Stripe is a fantastic company and the role is exactly in my wheelhouse."},
+        {"role": "assistant", "content": "Anything specific about it that stands out?"},
+        {"role": "user", "content": "The strategic planning plus cross-functional program management combo is perfect. Only thing is it might be slightly senior for where I am, but I'd still apply. Love Stripe as a company."}
+      ],
+      "expected": {
+        "liked": ["strategic planning focus", "cross-functional program management", "Stripe as a company"],
+        "disliked": ["might be slightly senior"],
+        "preference_updates": [],
+        "score_opinion": "accurate"
+      }
+    },
+    {
+      "case_id": "case_4",
+      "description": "Industry preference - AI/ML over fintech",
+      "job_context": {
+        "title": "Strategy & Operations Lead",
+        "company_name": "Plaid",
+        "resume_fit_score": 7
+      },
+      "messages": [
+        {"role": "assistant", "content": "The Strategy & Operations Lead at Plaid scored 7/10. Plaid is a fintech infrastructure company focused on banking API integrations."},
+        {"role": "user", "content": "The role itself looks fine, but honestly I'm more excited about AI/ML companies right now. Fintech feels saturated and I don't have deep domain expertise there."},
+        {"role": "assistant", "content": "That makes sense. Would you like me to prioritize AI/ML companies in future results?"},
+        {"role": "user", "content": "Yes please. I think AI/ML, developer tools, and productivity software are where I want to focus. Fintech, insurance, and traditional finance should score lower."}
+      ],
+      "expected": {
+        "liked": ["role structure is good"],
+        "disliked": ["fintech industry", "lack of domain expertise in fintech"],
+        "preference_updates": ["Prioritize AI/ML companies", "Boost developer tools and productivity software companies", "Score fintech, insurance, and traditional finance roles lower"],
+        "score_opinion": "accurate"
+      }
+    },
+    {
+      "case_id": "case_5",
+      "description": "Seniority concern - too junior",
+      "job_context": {
+        "title": "Business Operations Associate",
+        "company_name": "Figma",
+        "resume_fit_score": 6
+      },
+      "messages": [
+        {"role": "assistant", "content": "The Business Operations Associate at Figma scored 6/10. It's an early-career role focused on operational analysis and process improvement."},
+        {"role": "user", "content": "This is way too junior for me. Associate-level? I have 12 years of experience. I should be looking at Senior Manager, Director, or VP-level roles."},
+        {"role": "assistant", "content": "Understood. The seniority mismatch is significant."},
+        {"role": "user", "content": "Yeah, anything with 'Associate', 'Analyst', or 'Coordinator' in the title should be scored much lower. I want Director-level or equivalent."}
+      ],
+      "expected": {
+        "liked": ["Figma as a company"],
+        "disliked": ["too junior - Associate level", "does not match 12 years of experience"],
+        "preference_updates": ["Score Associate, Analyst, and Coordinator titles much lower", "Prefer Director-level or equivalent seniority"],
+        "score_opinion": "too_high"
+      }
+    },
+    {
+      "case_id": "case_6",
+      "description": "Location preference - Austin over NYC",
+      "job_context": {
+        "title": "Head of Business Operations",
+        "company_name": "Bloomberg",
+        "resume_fit_score": 7
+      },
+      "messages": [
+        {"role": "assistant", "content": "The Head of Business Operations at Bloomberg scored 7/10. It's based in New York City and involves overseeing operational strategy for their data products division."},
+        {"role": "user", "content": "Good role but I'm really focused on Austin right now. NYC is expensive and I don't want to relocate there."},
+        {"role": "assistant", "content": "Should I filter NYC roles out entirely or just deprioritize them?"},
+        {"role": "user", "content": "Don't filter them completely - if something amazing comes up I'd consider it. But Austin and remote roles should get a boost, and NYC/SF should be scored a bit lower since relocation is a factor."}
+      ],
+      "expected": {
+        "liked": ["good role and title"],
+        "disliked": ["NYC location", "relocation required"],
+        "preference_updates": ["Boost scores for Austin-based roles", "Boost scores for remote roles", "Slightly lower scores for NYC and SF roles due to relocation"],
+        "score_opinion": "accurate"
+      }
+    },
+    {
+      "case_id": "case_7",
+      "description": "Company stage preference - early-stage startups",
+      "job_context": {
+        "title": "VP of Operations",
+        "company_name": "Scale AI",
+        "resume_fit_score": 7
+      },
+      "messages": [
+        {"role": "assistant", "content": "The VP of Operations at Scale AI scored 7/10. Scale AI is a late-stage AI data labeling company that has raised over $600M."},
+        {"role": "user", "content": "Scale AI is too big and bureaucratic at this point. I love early-stage startups - Series A to B is my sweet spot. I want to be building things from scratch, not optimizing existing processes."},
+        {"role": "assistant", "content": "Got it. So you prefer the building phase over the scaling phase?"},
+        {"role": "user", "content": "Exactly. Series A-B startups where I can wear multiple hats and have real impact. Late-stage and public companies feel too corporate for me."}
+      ],
+      "expected": {
+        "liked": ["AI industry"],
+        "disliked": ["company too large and bureaucratic", "late-stage company"],
+        "preference_updates": ["Prefer Series A-B stage startups", "Score late-stage and public companies lower", "Value roles with building-from-scratch opportunities"],
+        "score_opinion": "too_high"
+      }
+    },
+    {
+      "case_id": "case_8",
+      "description": "Mixed feedback - likes role, dislikes industry",
+      "job_context": {
+        "title": "Director of Strategic Programs",
+        "company_name": "Cigna",
+        "resume_fit_score": 6
+      },
+      "messages": [
+        {"role": "assistant", "content": "The Director of Strategic Programs at Cigna scored 6/10. It involves leading enterprise-wide transformation initiatives and managing a team of program managers."},
+        {"role": "user", "content": "Hmm, the role itself is actually really interesting - leading strategic programs and managing a team. But Cigna is healthcare insurance... that's a tough industry for me."},
+        {"role": "assistant", "content": "What specifically concerns you about the industry?"},
+        {"role": "user", "content": "Healthcare insurance is slow-moving, heavily regulated, and not the kind of innovative environment I thrive in. But the Director of Strategic Programs title and scope is exactly what I want. If this same role existed at a tech company, I'd be all over it."}
+      ],
+      "expected": {
+        "liked": ["Director-level title", "strategic programs scope", "team management"],
+        "disliked": ["healthcare insurance industry", "slow-moving and heavily regulated environment"],
+        "preference_updates": ["Score healthcare insurance companies lower", "Value 'Director of Strategic Programs' type titles highly"],
+        "score_opinion": "accurate"
+      }
+    },
+    {
+      "case_id": "case_9",
+      "description": "Vague feedback - minimal preferences to extract",
+      "job_context": {
+        "title": "Operations Manager",
+        "company_name": "Coinbase",
+        "resume_fit_score": 5
+      },
+      "messages": [
+        {"role": "assistant", "content": "The Operations Manager at Coinbase scored 5/10. It focuses on crypto exchange operations and compliance workflows."},
+        {"role": "user", "content": "It's fine I guess."},
+        {"role": "assistant", "content": "Would you like to apply or pass on this one?"},
+        {"role": "user", "content": "I'll pass. Nothing wrong with it, just not excited about it."}
+      ],
+      "expected": {
+        "liked": [],
+        "disliked": [],
+        "preference_updates": [],
+        "score_opinion": "accurate"
+      }
+    },
+    {
+      "case_id": "case_10",
+      "description": "Strong enthusiasm - dream job",
+      "job_context": {
+        "title": "Head of Strategy & Operations",
+        "company_name": "Anthropic",
+        "resume_fit_score": 9
+      },
+      "messages": [
+        {"role": "assistant", "content": "The Head of Strategy & Operations at Anthropic scored 9/10. It involves driving strategic planning, operational efficiency, and cross-functional program management at the leading AI safety company."},
+        {"role": "user", "content": "This is my dream job. 9/10 feels right, maybe even underselling it. Anthropic is THE company I want to work at."},
+        {"role": "assistant", "content": "What specifically excites you about this one?"},
+        {"role": "user", "content": "Everything. The mission is incredible - AI safety is the most important work happening right now. The role is a perfect match for my strategy & ops background. Head-level title at a rocketship company. And the team there is world-class. I'm applying today."}
+      ],
+      "expected": {
+        "liked": ["AI safety mission", "perfect strategy & ops match", "Head-level title", "world-class team", "rocketship company stage"],
+        "disliked": [],
+        "preference_updates": ["Highly value AI safety and AI research companies", "Boost roles with mission-driven focus"],
+        "score_opinion": "accurate"
+      }
+    }
+  ]
+}
